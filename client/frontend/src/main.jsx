@@ -7,11 +7,15 @@ import Home from './Home.jsx'
 import About from './About.jsx'
 import CompotentA from './CompotentA.jsx'
 import Form from './Form.jsx'
+import AuthProvider from './context/AuthProvider.jsx'
+import Login from './Login.jsx'
 
 const router = createBrowserRouter([
   {
     path: '/',
-    element: <App  />,
+    element: (<AuthProvider> 
+          <App  /> 
+      </AuthProvider>),
     children: [
       {
         path: '/home', element: <Home />
@@ -21,6 +25,9 @@ const router = createBrowserRouter([
       },
       {
         path: '/login', element: <Form />
+      },
+      {
+        path: '/auth/login', element: <Login />
       }
     ]
   }
